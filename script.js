@@ -5,67 +5,86 @@ function getComputerChoice(){
     else return "scissors";
 }
 
-function getHumanChoice(){
-    return prompt("Enter Rock / Paper / Scissors:", "").toLowerCase();
-}
+function playRound(playerChoice, computerChoice, div){
+    let result = ""
+    let returnValue = 0;
 
-function playRound(humanChoice, computerChoice){
-    if (humanChoice == computerChoice) {
-        console.log("Draw!");
-        return 0;
+    console.log(playerChoice);
+
+    if (playerChoice == computerChoice) {
+        result = "Draw!";
+        returnValue = 0;
     }
-    switch(humanChoice){
+    switch(playerChoice){
         case "rock":
             if (computerChoice == "paper") {
-                console.log("You lose! Paper beats Rock");
-                return 1;
+                result = "You lose! Paper beats Rock";
+                returnValue = 1;
             }
             else {
-                console.log("You win! Rock beats Scissors");
-                return 2;
+                result = "You win! Rock beats Scissors";
+                returnValue = 2;
             }
+            break;
         case "paper":
             if (computerChoice == "scissors") {
-                console.log("You lose! Scissors beats Paper");
-                return 1;
+                result = "You lose! Scissors beats Paper";
+                returnValue = 1;
             }
             else {
-                console.log("You win! Paper beats Rock");
-                return 2;
+                result = "You win! Paper beats Rock";
+                returnValue = 2;
             }
+            break;
         case "scissors":
             if (computerChoice == "rock") {
-                console.log("You lose! Rock beats Scissors");
-                return 1;
+                result = "You lose! Rock beats Scissors";
+                returnValue = 1;
             }
             else {
-                console.log("You win! Scissors beats Paper");
-                return 2;
+                result = "You win! Scissors beats Paper";
+                returnValue = 2;
             }
+            break;
     }
+
+    const resultText = document.createElement("p");
+    resultText.textContent = result;
+    roundsResultArea.appendChild(resultText);
+
+    return returnValue;
 }
 
-function playGame(){
-    let humanChoice, computerChoice;
-    let humanScore = 0;
-    let computerScore = 0;
-    let result;
+let playerChoice, computerChoice;
+let playerScore = 0;
+let computerScore = 0;
+let result;
 
-    for (let i=0; i < 5; i++){
-        humanChoice = getHumanChoice();
+const playerButtons = document.querySelector("#playerButtons");
+const roundsResultArea = document.querySelector("#rounds");
+const playerScoreDisplay = document.querySelector("#playerScore");
+const computerScoreDisplay = document.querySelector("#computerScore");
+const finalResult = document.querySelector("#finalResult");
+
+playerButtons.addEventListener('click', (event) => {
+    if (playerScore < 5 && computerScore < 5) {
+        playerChoice = event.target.id;
         computerChoice = getComputerChoice();
-
-        result = playRound(humanChoice, computerChoice);
-        if (result){
-            (result == 1) ? computerScore++ : humanScore++;
+        result = playRound(playerChoice, computerChoice);
+        if (result) {
+            (result == 1) ? computerScore++ : playerScore++;
         }
+
+        playerScoreDisplay.textContent = playerScore;
+        computerScoreDisplay.textContent = computerScore;
+
+        if(playerScore == 5) finalResult.textContent = "Player wins!";
+        else if(computerScore == 5) finalResult.textContent = "Compute wins!";
     }
+})
 
-    console.log(`Your score: ${humanScore}, Computer score: ${computerScore}`)
-}
+// console.log(`Your score: ${playerScore}, Computer score: ${computerScore}`)
 
-playGame();
-    
 
 
 
